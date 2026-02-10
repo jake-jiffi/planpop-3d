@@ -1,0 +1,276 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────
+   Design tokens – light mode (default)
+   ─────────────────────────────────────────────── */
+
+:root {
+  /* Core palette */
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(220, 15%, 15%);
+  --surface: hsl(220, 20%, 97%);
+  --surface-raised: hsl(220, 20%, 95%);
+
+  /* Primary */
+  --primary: hsl(220, 70%, 50%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --primary-hover: hsl(220, 70%, 44%);
+  --primary-soft: hsla(220, 70%, 50%, 0.10);
+
+  /* Muted */
+  --muted: hsl(220, 15%, 96%);
+  --muted-foreground: hsl(220, 10%, 45%);
+
+  /* Borders & inputs */
+  --border: hsl(220, 15%, 90%);
+  --border-hover: hsl(220, 15%, 70%);
+  --input: hsl(220, 15%, 85%);
+  --ring: hsl(220, 70%, 50%);
+
+  /* Status – solid */
+  --destructive: hsl(0, 72%, 51%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --success: hsl(142, 70%, 45%);
+  --success-foreground: hsl(0, 0%, 100%);
+  --warning: hsl(38, 92%, 50%);
+  --warning-foreground: hsl(0, 0%, 10%);
+
+  /* Status – soft */
+  --destructive-soft: hsla(0, 72%, 51%, 0.08);
+  --success-soft: hsla(142, 70%, 45%, 0.08);
+  --warning-soft: hsla(38, 92%, 50%, 0.08);
+
+  /* Gradient accents */
+  --accent-start: hsl(221, 83%, 53%);
+  --accent-end: hsl(271, 91%, 65%);
+
+  /* Glow */
+  --primary-glow: hsla(220, 70%, 50%, 0.15);
+
+  /* Radii */
+  --radius-sm: 0.375rem;
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+}
+
+/* ───────────────────────────────────────────────
+   Design tokens – dark mode
+   ─────────────────────────────────────────────── */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: hsl(228, 33%, 4%);
+    --foreground: hsl(210, 40%, 96%);
+    --surface: hsl(225, 25%, 10%);
+    --surface-raised: hsl(225, 22%, 14%);
+
+    --primary: hsl(217, 91%, 60%);
+    --primary-foreground: hsl(0, 0%, 100%);
+    --primary-hover: hsl(217, 91%, 52%);
+    --primary-soft: hsla(217, 91%, 60%, 0.18);
+
+    --muted: hsl(225, 22%, 14%);
+    --muted-foreground: hsl(215, 20%, 62%);
+
+    --border: hsla(215, 30%, 50%, 0.15);
+    --border-hover: hsla(215, 30%, 60%, 0.25);
+    --input: hsl(224, 25%, 16%);
+    --ring: hsl(217, 91%, 60%);
+
+    --destructive: hsl(0, 62%, 50%);
+    --destructive-foreground: hsl(0, 0%, 100%);
+    --success: hsl(142, 70%, 40%);
+    --success-foreground: hsl(0, 0%, 100%);
+    --warning: hsl(38, 92%, 50%);
+    --warning-foreground: hsl(0, 0%, 10%);
+
+    --destructive-soft: hsla(0, 62%, 50%, 0.12);
+    --success-soft: hsla(142, 70%, 40%, 0.12);
+    --warning-soft: hsla(38, 92%, 50%, 0.12);
+
+    --accent-start: hsl(217, 91%, 60%);
+    --accent-end: hsl(271, 91%, 70%);
+
+    --primary-glow: hsla(217, 91%, 60%, 0.12);
+  }
+}
+
+/* ───────────────────────────────────────────────
+   Reset & base – inside @layer so Tailwind
+   utilities can still override them.
+   ─────────────────────────────────────────────── */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+  }
+}
+
+/* ───────────────────────────────────────────────
+   Keyframes
+   ─────────────────────────────────────────────── */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ───────────────────────────────────────────────
+   Custom utilities – inside @layer so they don't
+   override Tailwind utility classes.
+   ─────────────────────────────────────────────── */
+
+@layer utilities {
+  .animate-fade-in-up {
+    animation: fade-in-up 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 500ms ease-out both;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--muted) 25%,
+      var(--surface) 50%,
+      var(--muted) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 300ms ease-out both;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 3s linear infinite;
+  }
+
+  /* Staggered children – up to 8 */
+  .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger-children > *:nth-child(2) { animation-delay: 100ms; }
+  .stagger-children > *:nth-child(3) { animation-delay: 200ms; }
+  .stagger-children > *:nth-child(4) { animation-delay: 300ms; }
+  .stagger-children > *:nth-child(5) { animation-delay: 400ms; }
+  .stagger-children > *:nth-child(6) { animation-delay: 500ms; }
+  .stagger-children > *:nth-child(7) { animation-delay: 600ms; }
+  .stagger-children > *:nth-child(8) { animation-delay: 700ms; }
+
+  .glass {
+    background: hsla(0, 0%, 100%, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .focus-ring {
+    outline: none;
+    transition: box-shadow 150ms ease;
+  }
+
+  .focus-ring:focus-visible {
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+  }
+}
+
+@layer utilities {
+  @media (prefers-color-scheme: dark) {
+    .glass {
+      background: hsla(228, 33%, 4%, 0.75);
+    }
+  }
+}
+
+/* ───────────────────────────────────────────────
+   Reduced motion
+   ─────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

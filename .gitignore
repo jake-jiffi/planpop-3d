@@ -1,0 +1,61 @@
+# dependencies
+node_modules
+.pnpm-store
+
+# next.js
+.next/
+out/
+
+# production
+build
+dist
+
+# env files
+.env
+.env.local
+.env.*.local
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+*.pem
+
+# turbo
+.turbo
+
+# python
+__pycache__
+*.pyc
+*.pyo
+.venv
+venv
+*.egg-info
+
+# IDE
+.vscode
+.idea
+
+# test
+coverage
+test-results
+playwright-report
+*-snapshots
+**/tests/e2e/screenshots
+**/tests/outputs
+
+# build info
+*.tsbuildinfo
+
+# local development storage (MVP file storage without Supabase)
+.local-storage
+
+# sample files (too large for repo)
+floorplan_samples
+test_samples
+
+# beads (local issue tracking)
+.beads

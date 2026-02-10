@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - PROCESSOR_URL=http://processor:8000
+      - NODE_ENV=development
+    depends_on:
+      - processor
+    volumes:
+      - ./.local-storage:/app/.local-storage
+
+  processor:
+    build:
+      context: services/processor
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./.local-storage:/app/.local-storage

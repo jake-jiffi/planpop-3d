@@ -1,0 +1,31 @@
+{
+  "name": "planpop-3d",
+  "private": true,
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "provision": "tsx scripts/provision.ts",
+    "verify": "tsx scripts/verify.ts",
+    "dev:all": "concurrently --names web,processor --prefix-colors blue,green \"npm run dev:web\" \"npm run dev:processor\"",
+    "dev:web": "turbo dev --filter=web",
+    "dev:processor": "cd services/processor && ./venv/bin/python -m uvicorn app.main:app --reload --port 8000",
+    "dev:inngest": "npx inngest-cli@latest dev",
+    "db:migrate": "cd apps/web && npx drizzle-kit push",
+    "db:generate": "cd apps/web && npx drizzle-kit generate"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.1",
+    "concurrently": "^9.1.0",
+    "drizzle-orm": "^0.38.0",
+    "playwright": "^1.58.1",
+    "tsx": "^4.19.0",
+    "turbo": "^2.3.0",
+    "typescript": "^5.7.0"
+  },
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=20"
+  }
+}

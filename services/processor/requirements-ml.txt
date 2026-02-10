@@ -1,0 +1,7 @@
+# ML wall segmentation dependencies (optional).
+# Install with: pip install -r requirements-ml.txt
+# Falls back to CV pipeline if not installed.
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.0.0,<3.0.0
+torchvision>=0.15.0,<1.0.0
