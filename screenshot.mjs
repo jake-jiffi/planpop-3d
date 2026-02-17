@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 
-const SCRATCHPAD = '/private/tmp/claude-501/-Users-jakeshelley-Documents-2d-to-3d/6fb76b13-4057-4c60-8c7d-ca29d83875fd/scratchpad';
+const SCRATCHPAD = process.env.SCRATCHPAD || '/tmp/planpop-screenshots';
 const url = process.argv[2] || 'http://localhost:3000';
 const suffix = process.argv[3] || '';
 const output = `${SCRATCHPAD}/screenshot${suffix}.png`;

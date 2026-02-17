@@ -229,7 +229,7 @@ cp -r blender_importer ~/.config/blender/4.0/scripts/addons/
 
 ### Step 1: Extract Geometry
 ```bash
-cd "/Users/davidesber/Documents/Claude Coding Projects/Extrude lost"
+cd /path/to/project
 python main.py "input example/Input example 1.png" -s 0.01216 -d -v
 ```
 

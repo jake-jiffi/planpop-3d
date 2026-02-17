@@ -59,3 +59,9 @@ test_samples
 
 # beads (local issue tracking)
 .beads
+
+# vercel
+.vercel
+
+# claude local settings (may contain paths or permissions)
+.claude/settings.local.json

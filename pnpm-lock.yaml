@@ -126,6 +126,9 @@ importers:
       tailwindcss:
         specifier: ^4.0.0
         version: 4.1.18
+      three-stdlib:
+        specifier: ^2.35.0
+        version: 2.36.1(three@0.170.0)
       typescript:
         specifier: ^5.7.0
         version: 5.9.3
